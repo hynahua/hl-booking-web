@@ -2,6 +2,7 @@
 
 @theme inline {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
   --color-navy-950: #040d22;
   --color-navy-900: #071a3d;
   --color-navy-800: #0b2a5b;
@@ -64,4 +65,9 @@ body {
 }
 .field[aria-invalid="true"] {
   border-color: #e5484d;
+}
+
+/* Elegant display headings (Fraunces, soft and slightly quirky). */
+.font-display {
+  font-variation-settings: "SOFT" 100, "WONK" 1;
 }

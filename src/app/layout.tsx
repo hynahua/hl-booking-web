@@ -1,9 +1,15 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Fraunces, Inter } from "next/font/google";
 import { Sidebar } from "@/components/Sidebar";
 import "./globals.css";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
+const fraunces = Fraunces({
+  variable: "--font-fraunces",
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  axes: ["SOFT", "WONK", "opsz"],
+});
 
 export const metadata: Metadata = {
   title: "H&L Bookings",
@@ -12,14 +18,17 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-AU" className={`${inter.variable} h-full antialiased`}>
+    <html lang="en-AU" className={`${inter.variable} ${fraunces.variable} h-full antialiased`}>
       <body className="min-h-full font-sans">
         <header className="px-4 pt-10 pb-8 text-center text-white sm:pt-14">
           <p className="text-sm font-semibold tracking-wide text-cyan-200/90">
             H&amp;L <span className="mx-2 text-white/40">|</span> Bookings
           </p>
-          <h1 className="mt-3 text-3xl font-bold tracking-tight sm:text-5xl">
-            Book your next table, stay or event
+          <h1 className="font-display mx-auto mt-3 max-w-4xl text-4xl font-semibold tracking-tight text-balance sm:text-6xl">
+            Book your next{" "}
+            <em className="bg-gradient-to-r from-cyan-200 via-sky-300 to-cyan-100 bg-clip-text font-medium text-transparent italic">
+              table, stay or event
+            </em>
           </h1>
           <p className="mt-3 text-base text-white/80 sm:text-lg">
             Restaurants, hotels and venues, all in one place.

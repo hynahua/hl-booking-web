@@ -5,7 +5,7 @@ export function Sidebar() {
   return (
     <aside className="shrink-0 bg-navy-900 text-white md:w-60">
       <div className="flex items-center gap-2 px-5 pt-5 pb-4">
-        <span className="text-lg font-extrabold tracking-tight">H&amp;L</span>
+        <span className="font-display text-xl font-semibold">H&amp;L</span>
         <span className="h-5 w-px bg-white/30" />
         <span className="text-sm font-medium text-white/80">Bookings</span>
       </div>

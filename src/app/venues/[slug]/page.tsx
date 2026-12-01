@@ -48,7 +48,7 @@ export default async function VenuePage({ params }: PageProps<"/venues/[slug]">)
                 <Icon className="size-5" />
               </span>
               <div>
-                <h2 className="text-2xl font-bold text-navy-900">{venue.name}</h2>
+                <h2 className="font-display text-3xl font-semibold text-navy-900">{venue.name}</h2>
                 <p className="flex items-center gap-1 text-sm text-slate-500">
                   <MapPin className="size-3.5" /> {venue.suburb} · {"$".repeat(venue.priceLevel)}
                 </p>

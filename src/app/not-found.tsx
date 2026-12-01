@@ -3,7 +3,7 @@ import Link from "next/link";
 export default function NotFound() {
   return (
     <div className="py-16 text-center">
-      <h2 className="text-2xl font-bold text-navy-900">Page not found</h2>
+      <h2 className="font-display text-3xl font-semibold text-navy-900">Page not found</h2>
       <p className="mt-2 text-sm text-slate-600">
         That page doesn&apos;t exist.
       </p>

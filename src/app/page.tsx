@@ -13,7 +13,7 @@ export default function Home() {
     <div className="space-y-8">
       <section className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h2 className="text-2xl font-bold text-navy-900">What would you like to book?</h2>
+          <h2 className="font-display text-3xl font-semibold text-navy-900">What would you like to book?</h2>
           <p className="mt-1 text-sm text-slate-600">
             {VENUES.length} places across Melbourne · choose a category to get started
           </p>
@@ -54,7 +54,7 @@ export default function Home() {
       </section>
 
       <section>
-        <h2 className="mb-3 text-lg font-semibold text-navy-900">Featured</h2>
+        <h2 className="font-display mb-3 text-2xl font-semibold text-navy-900">Featured</h2>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {featured.map((v) => (
             <VenueCard key={v.slug} venue={v} />
