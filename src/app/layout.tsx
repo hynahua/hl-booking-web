@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${inter.variable} h-full antialiased`}>
+    <html lang="en-AU" className={`${inter.variable} h-full antialiased`}>
       <body className="min-h-full font-sans">
         <header className="px-4 pt-10 pb-8 text-center text-white sm:pt-14">
           <p className="text-sm font-semibold tracking-wide text-cyan-200/90">

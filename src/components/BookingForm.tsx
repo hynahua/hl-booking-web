@@ -3,6 +3,7 @@
 import { useActionState } from "react";
 import { submitBooking, type BookingFormState } from "@/app/actions";
 import { EVENT_TYPES, GUEST_LIMITS } from "@/lib/booking";
+import { addDays, dateOptions, formatTimeAU } from "@/lib/dates";
 import type { VenueType } from "@/lib/venues";
 
 const initialState: BookingFormState = { errors: {}, values: {} };
@@ -13,11 +14,24 @@ const TIMES = Array.from({ length: 27 }, (_, i) => {
   return `${String(h).padStart(2, "0")}:${String(mins % 60).padStart(2, "0")}`;
 }).filter((t, i, a) => a.indexOf(t) === i);
 
-export function BookingForm({ venueSlug, type }: { venueSlug: string; type: VenueType }) {
+export function BookingForm({
+  venueSlug,
+  type,
+  today,
+}: {
+  venueSlug: string;
+  type: VenueType;
+  /** Today in Melbourne (YYYY-MM-DD), worked out on the server per request. */
+  today: string;
+}) {
   const [state, action, pending] = useActionState(submitBooking, initialState);
   const v = state.values;
   const e = state.errors;
   const limits = GUEST_LIMITS[type];
+  // Dates are plain English selects rather than <input type="date">, whose
+  // picker follows the visitor's browser language.
+  const dates = dateOptions(today, 180);
+  const checkOutDates = dateOptions(today, 181);
 
   return (
     <form action={action} className="space-y-3" noValidate>
@@ -26,10 +40,22 @@ export function BookingForm({ venueSlug, type }: { venueSlug: string; type: Venu
       {type === "hotel" ? (
         <div className="grid grid-cols-2 gap-3">
           <Field label="Check-in" name="checkIn" error={e.checkIn}>
-            <input type="date" name="checkIn" defaultValue={v.checkIn} className="field" aria-invalid={!!e.checkIn} />
+            <select name="checkIn" defaultValue={v.checkIn ?? addDays(today, 1)} className="field" aria-invalid={!!e.checkIn}>
+              {dates.map((d) => (
+                <option key={d.value} value={d.value}>
+                  {d.label}
+                </option>
+              ))}
+            </select>
           </Field>
           <Field label="Check-out" name="checkOut" error={e.checkOut}>
-            <input type="date" name="checkOut" defaultValue={v.checkOut} className="field" aria-invalid={!!e.checkOut} />
+            <select name="checkOut" defaultValue={v.checkOut ?? addDays(today, 2)} className="field" aria-invalid={!!e.checkOut}>
+              {checkOutDates.map((d) => (
+                <option key={d.value} value={d.value}>
+                  {d.label}
+                </option>
+              ))}
+            </select>
           </Field>
           <Field label="Guests" name="guests" error={e.guests}>
             <input type="number" name="guests" min={limits.min} max={limits.max} defaultValue={v.guests ?? "2"} className="field" aria-invalid={!!e.guests} />
@@ -41,13 +67,19 @@ export function BookingForm({ venueSlug, type }: { venueSlug: string; type: Venu
       ) : (
         <div className="grid grid-cols-2 gap-3">
           <Field label="Date" name="date" error={e.date}>
-            <input type="date" name="date" defaultValue={v.date} className="field" aria-invalid={!!e.date} />
+            <select name="date" defaultValue={v.date ?? addDays(today, 1)} className="field" aria-invalid={!!e.date}>
+              {dates.map((d) => (
+                <option key={d.value} value={d.value}>
+                  {d.label}
+                </option>
+              ))}
+            </select>
           </Field>
           <Field label="Time" name="time" error={e.time}>
             <select name="time" defaultValue={v.time ?? (type === "venue" ? "18:00" : "19:00")} className="field" aria-invalid={!!e.time}>
               {TIMES.map((t) => (
                 <option key={t} value={t}>
-                  {t}
+                  {formatTimeAU(t)}
                 </option>
               ))}
             </select>
@@ -86,7 +118,7 @@ export function BookingForm({ venueSlug, type }: { venueSlug: string; type: Venu
           <input type="email" name="email" autoComplete="email" defaultValue={v.email} className="field" aria-invalid={!!e.email} />
         </Field>
         <Field label="Phone (optional)" name="phone" error={e.phone}>
-          <input type="tel" name="phone" autoComplete="tel" defaultValue={v.phone} className="field" aria-invalid={!!e.phone} />
+          <input type="tel" name="phone" autoComplete="tel" placeholder="0412 345 678" defaultValue={v.phone} className="field" aria-invalid={!!e.phone} />
         </Field>
       </div>
       <Field label="Notes (optional)" name="notes" error={e.notes}>

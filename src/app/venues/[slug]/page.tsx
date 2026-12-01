@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { connection } from "next/server";
+import { Suspense } from "react";
 import { ChevronLeft, MapPin } from "lucide-react";
 import { BookingForm } from "@/components/BookingForm";
 import { DemoNotice } from "@/components/DemoNotice";
 import { TYPE_ICON } from "@/components/icons";
 import { VenueImage } from "@/components/VenueImage";
-import { CATEGORIES, VENUES, getVenue } from "@/lib/venues";
+import { todayInMelbourne } from "@/lib/dates";
+import { CATEGORIES, VENUES, getVenue, type VenueType } from "@/lib/venues";
 
 export function generateStaticParams() {
   return VENUES.map((v) => ({ slug: v.slug }));
@@ -67,10 +70,18 @@ export default async function VenuePage({ params }: PageProps<"/venues/[slug]">)
             {venue.type === "hotel" ? "Request a stay" : venue.type === "venue" ? "Enquire about an event" : "Book a table"}
           </h3>
           <p className="mb-4 text-sm text-slate-500">Fill in your details to send a practice booking request.</p>
-          <BookingForm venueSlug={venue.slug} type={venue.type} />
+          <Suspense fallback={<p className="py-10 text-center text-sm text-slate-500">Loading booking form…</p>}>
+            <BookingFormToday venueSlug={venue.slug} type={venue.type} />
+          </Suspense>
           <DemoNotice className="mt-4" />
         </section>
       </div>
     </div>
   );
+}
+
+/** Works out today's date at request time, so the date list is never stale. */
+async function BookingFormToday({ venueSlug, type }: { venueSlug: string; type: VenueType }) {
+  await connection();
+  return <BookingForm venueSlug={venueSlug} type={type} today={todayInMelbourne()} />;
 }

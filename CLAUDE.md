@@ -54,6 +54,7 @@ src/lib/booking.ts           booking validation + URL encoding (with tests)
 
 ## Conventions
 
+- **English only on the website.** The site is for Australian users: every word a visitor can see must be in English, using Australian spelling (e.g. "enquire", "colour", "centre") and formats: dates like "Sun 20 Dec 2026", times like "7:30 pm", Melbourne time zone, prices in AUD, phone numbers like "0412 345 678". Don't use native `<input type="date">` or browser validation pop-ups, because they follow the visitor's browser language; use our own English controls and messages (`src/lib/dates.ts`). Chat with the project owner can be in Chinese, but nothing Chinese goes on the site.
 - Keep changes small and focused; one concern per pull request.
 - Work on a feature branch and open a pull request into `main`; don't push to `main` directly.
 - Add or update tests alongside behaviour changes, and run tests and lint before opening a PR.
