@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --color-navy-950: #040d22;
+  --color-navy-900: #071a3d;
+  --color-navy-800: #0b2a5b;
+  --color-navy-700: #123a78;
+  --color-cyan-glow: #38d9ff;
+  --color-panel: #eef3f9;
+}
+
+html {
+  color-scheme: light;
+}
+
+body {
+  background-color: #040d22;
+  background-image:
+    radial-gradient(60rem 30rem at 0% -10%, rgba(56, 217, 255, 0.28), transparent 60%),
+    radial-gradient(50rem 30rem at 100% 0%, rgba(56, 140, 255, 0.25), transparent 60%),
+    radial-gradient(60rem 30rem at 50% 110%, rgba(56, 217, 255, 0.18), transparent 60%),
+    linear-gradient(180deg, #06183a 0%, #040d22 100%);
+  background-attachment: fixed;
+  color: #0b1b36;
+}
+
+.glow-frame {
+  box-shadow:
+    0 0 0 1px rgba(126, 232, 255, 0.35),
+    0 0 40px rgba(56, 217, 255, 0.35),
+    0 30px 80px rgba(0, 0, 0, 0.45);
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 1rem;
+  box-shadow: 0 1px 2px rgba(11, 27, 54, 0.06), 0 8px 24px rgba(11, 27, 54, 0.06);
+}
+
+.icon-tile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.75rem;
+  color: white;
+  background: linear-gradient(135deg, #38d9ff 0%, #1f7bff 100%);
+  box-shadow: 0 6px 16px rgba(31, 123, 255, 0.35);
+}
+
+.field {
+  width: 100%;
+  border-radius: 0.6rem;
+  border: 1px solid #d3deec;
+  background: white;
+  padding: 0.6rem 0.75rem;
+  font-size: 0.9rem;
+  outline: none;
+}
+.field:focus {
+  border-color: #1f9bff;
+  box-shadow: 0 0 0 3px rgba(56, 217, 255, 0.25);
+}
+.field[aria-invalid="true"] {
+  border-color: #e5484d;
+}
