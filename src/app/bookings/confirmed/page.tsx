@@ -50,7 +50,7 @@ async function BookingDetails({
         <span className="icon-tile mx-auto size-14">
           <CheckCircle2 className="size-7" />
         </span>
-        <h2 className="mt-4 text-2xl font-bold text-navy-900">Booking request received</h2>
+        <h2 className="font-display mt-4 text-3xl font-semibold text-navy-900">Booking request received</h2>
         <p className="mt-1 text-sm text-slate-600">
           Thanks, {booking.name.split(" ")[0]}. Here are your details. This is a practice
           booking, so no email is sent.

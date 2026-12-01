@@ -26,7 +26,7 @@ export default async function CategoryPage({ params }: PageProps<"/category/[typ
           <Icon className="size-5" />
         </span>
         <div>
-          <h2 className="text-2xl font-bold text-navy-900">{c.plural}</h2>
+          <h2 className="font-display text-3xl font-semibold text-navy-900">{c.plural}</h2>
           <p className="text-sm text-slate-600">{c.blurb}</p>
         </div>
       </div>
