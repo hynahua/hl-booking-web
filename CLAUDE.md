@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Guidance for Claude (and humans) working in this repository.
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
 ## Project
 
@@ -25,7 +25,7 @@ Guidance for Claude (and humans) working in this repository.
 - Vitest for unit tests
 - npm
 
-Next.js 16 differs from older versions; see `AGENTS.md` and the docs in `node_modules/next/dist/docs/` before using unfamiliar APIs. With Cache Components on, anything that reads request data (`searchParams`, `connection()`, `usePathname()` on dynamic routes) must sit inside `<Suspense>`, and `export const dynamic` is not allowed.
+Next.js 16 differs from older versions; see `AGENTS.md` (that block is written by `next dev`, so leave it as is) and the docs in `node_modules/next/dist/docs/` before using unfamiliar APIs. With Cache Components on, anything that reads request data (`searchParams`, `connection()`, `usePathname()` on dynamic routes) must sit inside `<Suspense>`, and `export const dynamic` is not allowed.
 
 ## Commands
 
@@ -33,6 +33,8 @@ Next.js 16 differs from older versions; see `AGENTS.md` and the docs in `node_mo
 npm install          # install
 npm run dev          # dev server on http://localhost:3000
 npm test             # unit tests (vitest)
+npx vitest run src/lib/dates.test.ts     # one test file
+npx vitest run -t "rejects past dates"   # tests whose name matches
 npm run lint         # eslint
 npm run typecheck    # tsc --noEmit
 npm run build        # production build
@@ -50,7 +52,16 @@ src/app/                     routes
 src/components/              UI (Sidebar, VenueCard, VenueArt SVGs, BookingForm, DemoNotice)
 src/lib/venues.ts            venue data and categories
 src/lib/booking.ts           booking validation + URL encoding (with tests)
+src/lib/dates.ts             Melbourne "today", Australian date/time formatting (with tests)
 ```
+
+## How it fits together
+
+- **Booking flow:** `BookingForm` (client, `useActionState`) posts to `submitBooking` in `actions.ts`. The action looks up the venue, runs `validateBooking(venue, values, todayInMelbourne())` and either returns `{ errors, values, message }` for the form to show inline, or encodes the booking (`encodeBooking`, base64url JSON) and redirects to `/bookings/confirmed?b=…`, which decodes it with `decodeBooking`.
+- **One form, three shapes:** fields and rules depend on `venue.type`. Restaurants and venues use `date` + `time` (venues also `eventType`, from `EVENT_TYPES`); hotels use `checkIn`/`checkOut` + `rooms`. Guest limits per type live in `GUEST_LIMITS`. Change the form and `validateBooking` together.
+- **Dates:** values are ISO `YYYY-MM-DD` strings compared as strings; "today" always comes from `todayInMelbourne()` and is passed into validation so tests stay deterministic. Date pickers are `<select>`s built from `dateOptions()`; show dates and times only through `formatDateAU` / `formatTimeAU`.
+- **Venues:** all data is static in `src/lib/venues.ts` (`CATEGORIES`, venue list, `getVenue`). Category pages are prerendered with `generateStaticParams`. To add a venue, add an entry with a unique `slug`, an `art` kind and an `imagePrompt`; `VenueImage` shows `image` if set, else the `VenueArt` SVG.
+- **Theme:** colour tokens (`navy-*`, `cyan-glow`, `panel`) and fonts (`font-sans` Inter, `font-display` Fraunces for headings) are defined in `src/app/globals.css` under `@theme`; Tailwind is wired through Turbopack in `next.config.ts`.
 
 ## Conventions
 
