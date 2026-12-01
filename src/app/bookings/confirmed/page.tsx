@@ -4,16 +4,9 @@ import { notFound } from "next/navigation";
 import { CheckCircle2 } from "lucide-react";
 import { DemoNotice } from "@/components/DemoNotice";
 import { decodeBooking, nightsBetween } from "@/lib/booking";
+import { formatDateAU, formatTimeAU } from "@/lib/dates";
 import { getVenue } from "@/lib/venues";
 
-function fmtDate(iso: string) {
-  return new Date(`${iso}T00:00:00`).toLocaleDateString("en-AU", {
-    weekday: "short",
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-  });
-}
 
 export default function ConfirmedPage({ searchParams }: PageProps<"/bookings/confirmed">) {
   return (
@@ -39,10 +32,10 @@ async function BookingDetails({
   ];
   if (booking.checkIn && booking.checkOut) {
     const n = nightsBetween(booking.checkIn, booking.checkOut);
-    rows.push(["Stay", `${fmtDate(booking.checkIn)} → ${fmtDate(booking.checkOut)} (${n} night${n === 1 ? "" : "s"})`]);
+    rows.push(["Stay", `${formatDateAU(booking.checkIn)} → ${formatDateAU(booking.checkOut)} (${n} night${n === 1 ? "" : "s"})`]);
     rows.push(["Rooms", String(booking.rooms)]);
   } else if (booking.date) {
-    rows.push(["When", `${fmtDate(booking.date)} at ${booking.time}`]);
+    rows.push(["When", `${formatDateAU(booking.date)} at ${formatTimeAU(booking.time ?? "")}`]);
   }
   if (booking.eventType) rows.push(["Event", booking.eventType]);
   rows.push(["Guests", String(booking.guests)]);
