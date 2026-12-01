@@ -67,4 +67,4 @@ src/lib/booking.ts           booking validation + URL encoding (with tests)
 - [x] Stack: Next.js + TypeScript + Tailwind
 - [x] Bookings: practice only, no database, no emails
 - [ ] Image generation provider/API (optional, later)
-- [ ] Deployment (Vercel free plan likely)
+- [x] Deployment: Vercel free plan; `vercel.json` pins the framework to Next.js
