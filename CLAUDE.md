@@ -12,32 +12,45 @@ Guidance for Claude (and humans) working in this repository.
   2. Browse venues in that category (cards with photo, name, short description).
   3. Open a venue and submit a booking request (name, contact, date/time, party size or rooms, notes).
   4. See a confirmation screen.
-- **Images:** venue imagery is AI-generated. Generated images are committed as static assets; the source prompt for each image is kept next to the venue data so images can be regenerated.
-- **Visual style:** based on a reference image from the project owner (to be added under `docs/design/`).
-- More detail (availability, accounts, payments, admin) will be added later.
+- **Practice project:** bookings are not stored and no emails are sent. The confirmed booking is encoded into the confirmation URL (`/bookings/confirmed?b=…`), so the app needs no database and deploys to Vercel's free plan as is.
+- **Venues:** well-known Melbourne restaurants, hotels and venues, used as demo examples only. Descriptions are our own short summaries; never use their logos or photos, and keep the "demo site, not affiliated" notice visible.
+- **Images:** hand-drawn SVG illustrations (`src/components/VenueArt.tsx`) for now. Each venue has an `imagePrompt` so AI images can be generated later; set `image` to a file under `public/` and it replaces the illustration.
+- **Visual style:** dark navy background with cyan glow, a dark left sidebar, light rounded cards and blue/cyan gradient icon tiles.
+- More detail (availability, accounts, payments, admin) may be added later.
 
-## Stack (proposed, confirm before scaffolding)
+## Stack
 
-- Next.js (App Router) + TypeScript
-- Tailwind CSS for styling
-- Venue data as local typed seed data at first; bookings stored via a simple API route, moving to a real database (e.g. Postgres) when needed
-- npm as package manager
+- Next.js 16 (App Router, Cache Components enabled) + React 19 + TypeScript
+- Tailwind CSS 4, icons from `lucide-react`
+- Vitest for unit tests
+- npm
+
+Next.js 16 differs from older versions; see `AGENTS.md` and the docs in `node_modules/next/dist/docs/` before using unfamiliar APIs. With Cache Components on, anything that reads request data (`searchParams`, `connection()`, `usePathname()` on dynamic routes) must sit inside `<Suspense>`, and `export const dynamic` is not allowed.
 
 ## Commands
 
-_Fill in once the project is scaffolded._
-
 ```bash
-# install:
-# dev server:
-# tests:
-# lint / typecheck:
-# build:
+npm install          # install
+npm run dev          # dev server on http://localhost:3000
+npm test             # unit tests (vitest)
+npm run lint         # eslint
+npm run typecheck    # tsc --noEmit
+npm run build        # production build
 ```
 
 ## Repository layout
 
-_Fill in once the project is scaffolded._
+```
+src/app/                     routes
+  page.tsx                   home: pick a category, featured places
+  category/[type]/page.tsx   list of places in a category (restaurant | hotel | venue)
+  venues/[slug]/page.tsx     place details + booking form
+  bookings/confirmed/        confirmation page (reads booking from ?b=)
+  actions.ts                 server action: validate, then redirect to confirmation
+src/components/              UI (Sidebar, VenueCard, VenueArt SVGs, BookingForm, DemoNotice)
+src/lib/venues.ts            venue data and categories
+src/lib/booking.ts           booking validation + URL encoding (with tests)
+```
 
 ## Conventions
 
@@ -49,9 +62,9 @@ _Fill in once the project is scaffolded._
 
 ## Open decisions
 
-- [x] What is being booked: restaurants, hotels, venues
-- [ ] Style reference image
-- [ ] Confirm stack
-- [ ] Image generation provider/API
-- [ ] Where bookings go (stored only, emailed to venue, etc.)
-- [ ] Auth and payments (later)
+- [x] What is being booked: restaurants, hotels, venues (Melbourne examples)
+- [x] Style: navy/cyan dashboard look from the owner's reference image
+- [x] Stack: Next.js + TypeScript + Tailwind
+- [x] Bookings: practice only, no database, no emails
+- [ ] Image generation provider/API (optional, later)
+- [ ] Deployment (Vercel free plan likely)
